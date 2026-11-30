@@ -79,9 +79,9 @@ ShellRoot {
             for (const s of all) if (s.name === want) return s;
         }
         // default: the bottom-most display
-        let best = all[0];
-        for (const s of all) if (s.y > best.y) best = s;
-        return best;
+        let best = null;
+        for (const s of all) if (!best || s.y > best.y) best = s;
+        return best;   // null while there are no outputs (monitor asleep or unplugged)
     }
 
     // ---- activity: only show while Handy is recording --------------------
@@ -287,9 +287,21 @@ ShellRoot {
         return pts;
     }
 
+    // Quickshell quits when its last window closes; with no outputs the window goes
+    // away, so handle the signal (no-op) to stay alive until a screen returns.
+    Connections {
+        target: Quickshell
+        function onLastWindowClosed() {}
+    }
+
+    // One window, re-created whenever the chosen screen changes or reappears
+    // (a single `screen:` binding never recovered after a monitor sleep/unplug).
+    Variants {
+    model: Quickshell.screens.filter(s => s === root.pickScreen())
     PanelWindow {
         id: win
-        screen: root.pickScreen()
+        required property var modelData
+        screen: modelData
         // Always mapped: Quickshell exits when its last window closes. When idle the
         // content is at opacity 0 (nothing rendered) and the surface is click-through.
 
@@ -378,5 +390,6 @@ ShellRoot {
                 PathPolyline { path: win.points }
             }
         }
+    }
     }
 }
