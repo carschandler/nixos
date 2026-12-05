@@ -1,7 +1,7 @@
 {
   # Home LAN addressing, shared by the hosts that live on it
   meta.network.lan = rec {
-    prefix = "10.12.23";
+    prefix = "10.6.18";
     prefixLength = 24;
     gateway = "${prefix}.1";
     nameservers = [

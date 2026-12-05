@@ -49,6 +49,8 @@ let
   };
 in
 {
+  boot.zfs.forceImportRoot = false;
+
   disko.devices = {
     disk = {
       homelab = {
@@ -184,7 +186,11 @@ in
           "flashroot/flash" = {
             type = "zfs_fs";
             mountpoint = "/flash";
-            options."com.sun:auto-snapshot" = "true";
+            options = {
+              "com.sun:auto-snapshot" = "true";
+              # The fstab-generated mount unit is the sole owner of /flash.
+              canmount = "noauto";
+            };
           };
         };
       };

@@ -141,6 +141,7 @@ in
         meld
         nautilus
         obsidian
+        openssl
         # Some time around Spotify v1.2.86.502.g8cd7fb22, the runtime flags which
         # used to make the app run in Wayland mode stopped working and it reverted
         # back to X... as a temporary fix we just unset the DISPLAY variable when
