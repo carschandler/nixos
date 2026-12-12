@@ -14,6 +14,7 @@ in
         main-user
         nix
         shells
+        ssh-client
         cli-tools
         scripts
         vcs

@@ -1,4 +1,5 @@
 # Rex (https://pkgs.superlogical.com/rex). Only imported by hosts that want it.
+# Its SSH fallback is added to programs.ssh, which the `ssh-client` module enables.
 { inputs, ... }:
 {
   flake.modules.homeManager.rex = {
@@ -6,9 +7,5 @@
 
     programs.rex.enable = true;
     services.rex.enable = true;
-
-    # home-manager writes ~/.ssh/config only when this is on, and
-    # programs.rex adds the SSH fallback to it.
-    programs.ssh.enable = true;
   };
 }
