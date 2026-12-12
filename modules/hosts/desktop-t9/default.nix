@@ -50,6 +50,7 @@ in
         base
         linux-desktop
         t9
+        rex
         hyprland
       ];
 

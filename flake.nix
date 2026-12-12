@@ -40,6 +40,8 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+
     conview = {
       url = "git+ssh://git@github.com/Transform9/conview.git";
       inputs.nixpkgs.follows = "nixpkgs";
